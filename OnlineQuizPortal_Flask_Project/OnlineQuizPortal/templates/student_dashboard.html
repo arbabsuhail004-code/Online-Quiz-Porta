@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Student Dashboard</h1>
+<p class="muted">Choose a quiz. Each quiz can be attempted only once.</p>
+<div class="table-wrap">
+<table>
+    <thead><tr><th>Quiz Title</th><th>Questions</th><th>Total Marks</th><th>Status</th><th>Result</th></tr></thead>
+    <tbody>
+    {% for quiz in quizzes %}
+    <tr>
+        <td>{{ quiz.title }}</td>
+        <td>{{ quiz.questions }}</td>
+        <td>{{ quiz.total_marks }}</td>
+        <td>
+            {% if quiz.attempted %}
+                <span class="badge attempted">Attempted</span>
+            {% else %}
+                <span class="badge available">Available</span>
+            {% endif %}
+        </td>
+        <td>
+            {% if quiz.attempted %}
+                {{ quiz.result.score }}/{{ quiz.result.total_marks }} · {{ quiz.result.grade }}
+            {% else %}
+                <a class="button small" href="{{ url_for('attempt_quiz', quiz_id=quiz.id) }}">Start Quiz</a>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

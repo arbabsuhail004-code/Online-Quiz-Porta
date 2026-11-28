@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="login-card">
+    <h1>Welcome Back</h1>
+    <p class="muted">Login to continue to your quiz portal</p>
+    <form method="POST">
+        <label>Username</label>
+        <input type="text" name="username" required placeholder="Enter username">
+        <label>Password</label>
+        <input type="password" name="password" required placeholder="Enter password">
+        <button type="submit">Login</button>
+    </form>
+    <div class="demo-box">
+        <strong>Demo accounts</strong><br>
+        Student: <code>arbab</code> / <code>12345</code><br>
+        Teacher: <code>teacher</code> / <code>teacher123</code>
+    </div>
+</div>
+{% endblock %}

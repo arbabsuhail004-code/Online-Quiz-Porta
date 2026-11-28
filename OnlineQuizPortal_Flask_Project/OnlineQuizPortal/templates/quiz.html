@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ quiz.title }}</h1>
+<p class="muted">Select one answer for every question. Correct: +4 · Wrong: -1 · Unanswered: 0</p>
+<form method="POST" class="quiz-form">
+    {% for question in quiz.questions %}
+    {% set q_index = loop.index0 %}
+    <section class="question-card">
+        <h3>Q{{ loop.index }}. {{ question.question }}</h3>
+        {% for option in question.options %}
+        <label class="option">
+            <input type="radio" name="question_{{ q_index }}" value="{{ loop.index0 }}" required>
+            <span>{{ option }}</span>
+        </label>
+        {% endfor %}
+    </section>
+    {% endfor %}
+    <button type="submit" class="submit-button">Submit Quiz</button>
+</form>
+{% endblock %}
